@@ -1,12 +1,39 @@
-# cifar10-cnn-classifier
+# CIFAR-10 CNN Classifier
 
-Software project by Ammar Studio.
+Convolutional neural network for CIFAR-10 image classification, built with
+TensorFlow/Keras. The repository contains fully executed notebooks: data
+loading and stratified splitting, augmentation, training curves, test-set
+evaluation, a per-class classification report and a confusion matrix.
 
+## Notebooks
 
-## 🖼️ Project Snapshot
+| Notebook | Description |
+| --- | --- |
+| `CIFAR10_CNN_Project_EXECUTED.ipynb` | Main executed notebook |
+| `CIFAR10_CNN_Project.ipynb` | Clean (unexecuted) notebook |
+| `notebooks/CIFAR10_CNN_Compact_Executed.ipynb` | Compact executed variant: three convolutional blocks (32/64/128 filters), batch normalisation, dropout and a 512-unit dense head |
 
-<p align="center"><img src="https://capsule-render.vercel.app/api?type=waving&color=0:11998e,100:38ef7d&height=160&section=header&text=CIFAR-10%20CNN%20Classifier&fontSize=36&fontColor=ffffff&animation=fadeIn" alt="CIFAR-10 CNN Classifier cover" width="100%"/></p>
+## Compact variant results
 
-<p align="center"><a href="https://github.com/marbdalftah72-spec/cifar10-cnn-classifier"><img src="https://github-readme-stats.vercel.app/api/pin/?username=marbdalftah72-spec&repo=cifar10-cnn-classifier&theme=tokyonight&hide_border=true" alt="CIFAR-10 CNN Classifier card"/></a></p>
+- Split: 45,000 train / 5,000 validation (stratified) / 10,000 test
+- Optimiser: SGD (learning rate 0.01, momentum 0.9, Nesterov), up to 45 epochs
+- Final test loss: 0.7494
+- Final test accuracy: **73.89%**
+- Strongest classes: automobile (F1 0.87), ship (0.85), horse (0.80)
+- Hardest classes: cat (F1 0.53), bird (0.65), deer (0.66)
 
-<p align="center"><a href="https://marbdalftah72-spec.github.io/portfolio/">🌐 Portfolio</a> · <a href="https://github.com/marbdalftah72-spec">GitHub Profile</a></p>
+## Run
+
+```bash
+pip install -r requirements.txt
+jupyter notebook notebooks/CIFAR10_CNN_Compact_Executed.ipynb
+```
+
+CIFAR-10 is downloaded automatically by `tensorflow.keras.datasets`.
+
+## Validate notebooks (no TensorFlow needed)
+
+```bash
+python3 tools/validate_notebook.py notebooks/CIFAR10_CNN_Compact_Executed.ipynb
+python3 -m unittest discover -s tests -v
+```
